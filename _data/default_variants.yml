@@ -611,6 +611,7 @@ extractors:
   tap-us-census: airbyte
   tap-userflow: kingalban
   tap-uservoice: singer-io
+  tap-usgs-earthquakes: baminico
   tap-vantage: airbyte
   tap-veeqo: matatika
   tap-vilkas: hotgluexyz
