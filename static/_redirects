@@ -42,7 +42,8 @@
 /loaders/jsonl /loaders/target-jsonl/
 /loaders/postgres /loaders/target-postgres/
 /loaders/postgres--datamill-co /loaders/target-postgres--datamill-co/
-/loaders/postgres--meltano /loaders/target-postgres--meltano/
+/loaders/postgres--meltano /loaders/target-postgres/
+/loaders/target-postgres--meltano /loaders/target-postgres/
 /loaders/postgres--transferwise /loaders/target-postgres--transferwise/
 /loaders/snowflake /loaders/target-snowflake/
 /loaders/snowflake--datamill-co /loaders/target-snowflake--datamill-co/
