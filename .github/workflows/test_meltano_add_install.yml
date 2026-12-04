@@ -54,6 +54,15 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
 
+      # Plugin definitions may pin an interpreter with `python: python3.X`;
+      # make those versions available on PATH so Meltano can find them.
+      - name: Install additional Python versions
+        run: |
+          for v in 3.8 3.9 3.10 3.11 3.12 3.13; do
+            uv python install "$v"
+            dirname "$(uv python find --no-project "$v")" >> "$GITHUB_PATH"
+          done
+
       - name: Install Meltano
         run: uv tool install --from git+https://github.com/meltano/meltano.git@main meltano
 
