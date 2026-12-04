@@ -67,7 +67,8 @@ export default {
   metaInfo() {
     return seoMeta({
       title: "Loaders",
-      description: "Browse Meltano loaders: Singer targets that load extracted data into databases, data warehouses, SaaS APIs and file formats.",
+      description:
+        "Browse Meltano loaders: Singer targets that load extracted data into databases, data warehouses, SaaS APIs and file formats.",
       path: this.$route.path,
     });
   },

@@ -130,7 +130,8 @@ export default {
   metaInfo() {
     return seoMeta({
       title: "Extractors",
-      description: "Browse Meltano extractors: Singer taps that pull data out of databases, SaaS APIs and file formats into your Meltano project.",
+      description:
+        "Browse Meltano extractors: Singer taps that pull data out of databases, SaaS APIs and file formats into your Meltano project.",
       path: this.$route.path,
     });
   },

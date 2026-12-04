@@ -60,7 +60,8 @@ export default {
   metaInfo() {
     return seoMeta({
       title: "Transformers",
-      description: "Browse Meltano transformer plugins for creating derived transformations from raw data sources.",
+      description:
+        "Browse Meltano transformer plugins for creating derived transformations from raw data sources.",
       path: this.$route.path,
     });
   },

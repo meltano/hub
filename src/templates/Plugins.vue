@@ -504,15 +504,11 @@
                     <div v-else-if="$page.plugins.pluginType == 'mapper'">
                       <p>
                         Follow the remaining steps of the
-                        <a href="https://docs.meltano.com/guide/mappers"
-                          >Mappers guide</a
-                        >:
+                        <a href="https://docs.meltano.com/guide/mappers">Mappers guide</a>:
                       </p>
                       <ol class="pl-4 list-decimal list-inside">
                         <li>
-                          <a href="https://docs.meltano.com/guide/mappers">
-                            Inline Data Mapping
-                          </a>
+                          <a href="https://docs.meltano.com/guide/mappers"> Inline Data Mapping </a>
                         </li>
                         <li>
                           See the
@@ -608,7 +604,9 @@ export default {
       title: plugin.name,
       description:
         plugin.description &&
-        `${plugin.description.replace(/[.\s]+$/, "")}. ${plugin.label} ${plugin.pluginType} for Meltano (${plugin.name}, ${plugin.variant} variant).`,
+        `${plugin.description.replace(/[.\s]+$/, "")}. ${plugin.label} ${
+          plugin.pluginType
+        } for Meltano (${plugin.name}, ${plugin.variant} variant).`,
       path: canonicalPath,
       extraMeta: [
         {

@@ -44,7 +44,8 @@ export default {
   metaInfo() {
     return seoMeta({
       title: "Singer",
-      description: "MeltanoHub for Singer is the leading destination for the Singer community to discover taps, targets and other valuable resources.",
+      description:
+        "MeltanoHub for Singer is the leading destination for the Singer community to discover taps, targets and other valuable resources.",
       path: this.$route.path,
     });
   },

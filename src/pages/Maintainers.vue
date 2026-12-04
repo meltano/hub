@@ -32,7 +32,8 @@ export default {
   metaInfo() {
     return seoMeta({
       title: "Plugin Maintainers",
-      description: "The people and organizations who maintain the Singer taps, targets and other plugins listed on Meltano Hub.",
+      description:
+        "The people and organizations who maintain the Singer taps, targets and other plugins listed on Meltano Hub.",
       path: this.$route.path,
     });
   },

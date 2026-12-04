@@ -60,7 +60,8 @@ export default {
   metaInfo() {
     return seoMeta({
       title: "Orchestrators",
-      description: "Browse Meltano orchestrator plugins that provide advanced scheduling and workflow execution for your data pipelines.",
+      description:
+        "Browse Meltano orchestrator plugins that provide advanced scheduling and workflow execution for your data pipelines.",
       path: this.$route.path,
     });
   },

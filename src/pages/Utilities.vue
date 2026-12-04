@@ -60,7 +60,8 @@ export default {
   metaInfo() {
     return seoMeta({
       title: "Utilities",
-      description: "Browse Meltano utility plugins that integrate open source data tools like dbt, Great Expectations and more into your data project.",
+      description:
+        "Browse Meltano utility plugins that integrate open source data tools like dbt, Great Expectations and more into your data project.",
       path: this.$route.path,
     });
   },

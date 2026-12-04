@@ -61,7 +61,8 @@ export default {
   metaInfo() {
     return seoMeta({
       title: "Files",
-      description: "Browse Meltano file plugins that add tool-specific scaffolding, templates and readme resources to your data project.",
+      description:
+        "Browse Meltano file plugins that add tool-specific scaffolding, templates and readme resources to your data project.",
       path: this.$route.path,
     });
   },
