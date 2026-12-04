@@ -13283,25 +13283,6 @@ metrics:
     success_projects_unstruct_by_name: 9
     success_projects_unstruct_by_variant: 1
     variant: meltano
-  https://github.com/meltano/target-postgres:
-    all_execs: 2449
-    all_execs_by_name: 3173095
-    all_execs_unstruct_by_name: 824128
-    all_execs_unstruct_by_variant: 2449
-    all_projects: 16
-    all_projects_by_name: 677
-    all_projects_unstruct_by_name: 636
-    all_projects_unstruct_by_variant: 16
-    name: target-postgres
-    pip_url: git+https://github.com/meltano/target-postgres.git
-    plugin_type: loaders
-    success_execs_by_name: 3117370
-    success_execs_unstruct_by_name: 789234
-    success_execs_unstruct_by_variant: 1353
-    success_projects_by_name: 526
-    success_projects_unstruct_by_name: 478
-    success_projects_unstruct_by_variant: 6
-    variant: meltano
   https://github.com/meltanolabs/tap-airbyte-wrapper:
     all_execs: 30
     all_execs_by_name: 170

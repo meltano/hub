@@ -40,7 +40,7 @@ The Meltano community has also invested in documenting these on MeltanoHub for y
 
 ### Advertise It On Meltano Hub
 
-Once your connector is functioning and ready to go, make sure you get it listed on Meltano Hub (see [docs](/add-a-tap)) so others can find it.
+Once your connector is functioning and ready to go, make sure you get it listed on Meltano Hub (see [docs](/add-a-tap/)) so others can find it.
 More users means more contributors and maintainers for your code base!
 
 ### Use the Meltano Singer SDK
@@ -120,7 +120,7 @@ If you think the default should be different, open an issue!
 
 ### How do I add my tap or target to the Meltano Hub?
 
-Please follow the steps outlined in [this guide](/add-a-tap) and the PR request template.
+Please follow the steps outlined in [this guide](/add-a-tap/) and the PR request template.
 
 ### Porting Singer Taps to the Meltano Singer SDK for Taps and Targets
 
@@ -136,7 +136,7 @@ Please open an issue on the [Singer Most Wanted repo](https://github.com/Meltano
 
 Please see the [MeltanoLabs Meta repo](https://github.com/MeltanoLabs/Meta) for more information on how we manage this organization.
 
-# Unmaintained Taps and Targets
+## Unmaintained Taps and Targets
 
 Taps will occasionally become dormant as maintainers change jobs, companies shift priorities, or individual maintainers don't have enough time.
 

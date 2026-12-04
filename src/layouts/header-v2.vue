@@ -23,7 +23,7 @@ export default {
     <div class="top-nav flex-wrap">
       <div class="py-5 lg:py-6 xl:py-7 lg:w-1/3 xl:w-1/4">
         <g-link to="/" class="block logo-wrap">
-          <g-image src="../assets/images/meltano-logo.svg" class="logo-img" />
+          <g-image src="../assets/images/meltano-logo.svg" class="logo-img" alt="Meltano Hub" />
         </g-link>
       </div>
       <div class="w-full px-4 hidden xl:block lg:w-1/3 xl:w-5/12">
@@ -45,7 +45,7 @@ export default {
         <div class="dropdown">
           <a class="page-link" href="#">Plugins</a>
           <div class="dropdown-content">
-            <g-link class="nav__link" to="/extractors">
+            <g-link class="nav__link" to="/extractors/">
               <h3>Extractors</h3>
             </g-link>
             <g-link class="nav__link" to="/loaders/">
@@ -65,19 +65,19 @@ export default {
         <div class="dropdown">
           <a class="page-link" href="#">Singer</a>
           <div class="dropdown-content">
-            <g-link class="nav__link" to="/extractors">
+            <g-link class="nav__link" to="/extractors/">
               <h3>Taps</h3>
             </g-link>
-            <g-link class="nav__link" to="/loaders">
+            <g-link class="nav__link" to="/loaders/">
               <h3>Targets</h3>
             </g-link>
-            <a class="nav__link" href="https://sdk.meltano.com">
+            <a class="nav__link" href="https://sdk.meltano.com/">
               <h3>SDK</h3>
             </a>
-            <g-link class="nav__link" to="/singer/spec">
+            <g-link class="nav__link" to="/singer/spec/">
               <h3>Spec</h3>
             </g-link>
-            <g-link class="nav__link" to="/singer/docs">
+            <g-link class="nav__link" to="/singer/docs/">
               <h3>Docs</h3>
             </g-link>
           </div>
@@ -85,10 +85,10 @@ export default {
         <div class="dropdown">
           <a class="page-link" href="#">Documentation</a>
           <div class="dropdown-content">
-            <g-link class="nav__link" to="/add-a-tap">
+            <g-link class="nav__link" to="/add-a-tap/">
               <h3>Add a Tap/Target</h3>
             </g-link>
-            <g-link class="nav__link" to="/tap-target-maintenance">
+            <g-link class="nav__link" to="/tap-target-maintenance/">
               <h3>Tap/Target Maintenance</h3>
             </g-link>
           </div>

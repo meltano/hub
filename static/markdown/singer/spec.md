@@ -1,10 +1,10 @@
 ---
 header: singer
 title: Singer Spec
-description: The Open Source Singer Specification
+description: "The open source Singer specification: the message formats, config, state and catalog files used by Singer taps and targets for data integration."
 ---
 
-## Singer Spec
+# Singer Spec
 
 The Singer Specification is an open source standard for defining the format of data exchange.
 The standard is useful because it enables Data Professionals to move data between arbritrary systems as long as the programs generating and ingesting the data can understand this format.

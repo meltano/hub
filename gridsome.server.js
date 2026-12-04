@@ -178,6 +178,48 @@ function buildMaintainers(datapath, collection) {
   });
 }
 
+const SITE_URL = "https://hub.meltano.com";
+
+function findIndexFiles(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const entryPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) return findIndexFiles(entryPath);
+    return entry.name === "index.html" ? [entryPath] : [];
+  });
+}
+
+function buildSitemap(outputDir) {
+  const urls = findIndexFiles(outputDir)
+    .map((file) => {
+      const relDir = path
+        .relative(outputDir, path.dirname(file))
+        .split(path.sep)
+        .join("/");
+      const url = `${SITE_URL}/${relDir ? `${relDir}/` : ""}`;
+      const html = fs.readFileSync(file, "utf8");
+      if (/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html))
+        return null;
+      if (relDir === "404") return null;
+      const canonicalTag = (html.match(/<link[^>]*rel="canonical"[^>]*>/i) ||
+        [])[0];
+      const canonical =
+        canonicalTag && (canonicalTag.match(/href="([^"]+)"/i) || [])[1];
+      // Skip duplicates (e.g. /extractors/tap-x--variant/ when /extractors/tap-x/ is canonical)
+      if (canonical && canonical !== url) return null;
+      return url;
+    })
+    .filter(Boolean)
+    .sort();
+
+  const body = urls.map((url) => `  <url><loc>${url}</loc></url>`).join("\n");
+  fs.writeFileSync(
+    path.join(outputDir, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`
+  );
+  // eslint-disable-next-line no-console
+  console.log(`Wrote sitemap.xml with ${urls.length} URLs`);
+}
+
 module.exports = function main(api) {
   api.loadSource(async (actions) => {
     const pluginsCollection = actions.addCollection({
@@ -283,4 +325,7 @@ module.exports = function main(api) {
 
   // Build JSON files to serve the static Meltano API
   buildJSONApi(api);
+
+  // Write sitemap.xml listing every indexable, self-canonical page
+  api.afterBuild(({ config }) => buildSitemap(config.outputDir));
 };

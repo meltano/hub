@@ -9,7 +9,7 @@ logo_url: /assets/logos/loaders/snowflake.png
 maintenance_status: active
 name: target-snowflake
 namespace: target_snowflake
-pip_url: git+https://github.com/transferwise/pipelinewise.git#subdirectory=singer-connectors/target-snowflake
+pip_url: git+https://github.com/transferwise/pipelinewise.git#subdirectory=singer-connectors/singer-python git+https://github.com/transferwise/pipelinewise.git#subdirectory=singer-connectors/target-snowflake
 prereq: |
   #### Dependencies
 
@@ -21,6 +21,7 @@ prereq: |
   ```
 
   See the [documentation](https://github.com/transferwise/pipelinewise-target-snowflake#pre-requirements) for more details on other optional objects and how to create them.
+python: python3.12
 quality: silver
 repo: https://github.com/transferwise/pipelinewise
 settings:
@@ -121,7 +122,7 @@ settings:
 - aliases:
   - schema
   description: |
-    Note `$MELTANO_EXTRACT__LOAD_SCHEMA` [will expand to](https://docs.meltano.com/guide/configuration.html#expansion-in-setting-values) the value of the [`load_schema` extra](https://docs.meltano.com/concepts/plugins#load-schema-extra) for the extractor used in the pipeline, which defaults to the extractor's namespace, e.g. `tap_gitlab` for [`tap-gitlab`](/extractors/gitlab). Values are automatically converted to uppercase before they're passed on to the plugin, so `tap_gitlab` becomes `TAP_GITLAB`.
+    Note `$MELTANO_EXTRACT__LOAD_SCHEMA` [will expand to](https://docs.meltano.com/guide/configuration.html#expansion-in-setting-values) the value of the [`load_schema` extra](https://docs.meltano.com/concepts/plugins#load-schema-extra) for the extractor used in the pipeline, which defaults to the extractor's namespace, e.g. `tap_gitlab` for [`tap-gitlab`](/extractors/tap-gitlab/). Values are automatically converted to uppercase before they're passed on to the plugin, so `tap_gitlab` becomes `TAP_GITLAB`.
 
     Name of the schema where the tables will be created, without database
     prefix. If `schema_mapping` is not defined then every stream sent by the tap is
@@ -268,7 +269,7 @@ settings_group_validation:
   - warehouse
 target_schema: $TARGET_SNOWFLAKE_DEFAULT_TARGET_SCHEMA
 usage: |
-  # Advanced Topics
+  ## Advanced Topics
 
   ## How Schema Changes Are Handled
 

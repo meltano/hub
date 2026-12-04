@@ -24,12 +24,12 @@
 
 [[redirects]]
   from = "/singer/taps"
-  to = "/extractors"
+  to = "/extractors/"
   force = true
 
 [[redirects]]
   from = "/singer/targets"
-  to = "/loaders"
+  to = "/loaders/"
   force = true
 
 [[redirects]]
