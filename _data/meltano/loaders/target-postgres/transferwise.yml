@@ -9,7 +9,8 @@ logo_url: /assets/logos/loaders/postgres.png
 maintenance_status: active
 name: target-postgres
 namespace: target_postgres
-pip_url: git+https://github.com/transferwise/pipelinewise.git#subdirectory=singer-connectors/target-postgres
+pip_url: git+https://github.com/transferwise/pipelinewise.git#subdirectory=singer-connectors/singer-python git+https://github.com/transferwise/pipelinewise.git#subdirectory=singer-connectors/target-postgres
+python: python3.12
 quality: silver
 repo: https://github.com/transferwise/pipelinewise
 settings:
