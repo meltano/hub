@@ -471,7 +471,7 @@
           <div class="footer-legal">
             <a href="https://meltano.com/terms-of-service">Terms of service</a>
             <a href="https://meltano.com/privacy-policy">Privacy Policy</a>
-            <a href="https://meltano.com/">© Arch Data, Inc 2024</a>
+            <a href="https://meltano.com/">© Meltano {{ new Date().getFullYear() }}</a>
           </div>
           <div class="footer-social">
             <a href="https://github.com/meltano/hub" target="_blank"
