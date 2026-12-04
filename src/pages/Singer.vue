@@ -1,9 +1,9 @@
 <template>
   <Layout>
     <div class="plugins-overview">
-      <p class="text-3xl md:text-5xl pb-4 pt-8 font-bold font-pjs text-purple">
+      <h1 class="text-3xl md:text-5xl pb-4 pt-8 font-bold font-pjs text-purple">
         Welcome to MeltanoHub for Singer
-      </p>
+      </h1>
       <p>
         MeltanoHub for Singer is the leading destination for the Singer Community to discover taps,
         targets, and other valuable resources. Read the
@@ -12,7 +12,7 @@
           >launch announcement</a
         >
         to learn more about our goals with MeltanoHub or read the
-        <g-link to="/singer/docs"> docs</g-link> to understand more about our commitment to the
+        <g-link to="/singer/docs/"> docs</g-link> to understand more about our commitment to the
         Singer community and the architecture behind the Hub.
       </p>
 
@@ -38,7 +38,16 @@
 </template>
 
 <script>
+import { seoMeta } from "../seo";
+
 export default {
+  metaInfo() {
+    return seoMeta({
+      title: "Singer",
+      description: "MeltanoHub for Singer is the leading destination for the Singer community to discover taps, targets and other valuable resources.",
+      path: this.$route.path,
+    });
+  },
   name: "SingerPage",
 };
 </script>

@@ -1,6 +1,6 @@
 ---
 title: "Add a Tap or Target to Meltano Hub"
-description: "Find out how to get your plugins on the MeltanoHub"
+description: "Find out how to add your Singer tap, target or other Meltano plugin to Meltano Hub so the community can discover and install it."
 ---
 
 # Add a Plugin to the MeltanoHub

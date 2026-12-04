@@ -59,11 +59,11 @@
             "
           >
             <g-link
-              :to="plugin.node.path.split('--')[0]"
+              :to="plugin.node.path.split('--')[0].replace(/\/?$/, '/')"
               class="grid w-full h-full grid-cols-12 bg-white rounded align-self-center hover:bg-slate-200"
             >
               <div class="grid h-full col-span-3 p-4 place-items-center">
-                <g-image :src="pluginLogo(plugin.node)" />
+                <g-image :src="pluginLogo(plugin.node)" :alt="`${plugin.node.label} logo`" />
               </div>
               <div class="grid col-span-9 grid-rows-3 p-3 align-items-center">
                 <div class="flex pt-1 space-x-3">
@@ -89,7 +89,7 @@
             href="https://github.com/MeltanoLabs/Singer-Most-Wanted"
             class="flex items-center w-full bg-white rounded-md"
           >
-            <img class="h-4 ml-4" src="../assets/images/external-link.svg" />
+            <img class="h-4 ml-4" src="../assets/images/external-link.svg" alt="" />
             <p class="p-4 text-amber-800 hover:text-amber-700">
               Don't see the connector you're looking for? Open an issue to let us know.
             </p>

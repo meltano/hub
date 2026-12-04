@@ -19,6 +19,7 @@
                     ''
                   )}`)
                 "
+                :alt="`${$page.plugins.label} logo`"
                 class="plugin-header__logo-img"
               />
             </a>
@@ -31,12 +32,13 @@
                     ''
                   )}`)
                 "
+                :alt="`${$page.plugins.label} logo`"
                 class="plugin-header__logo-img"
               />
             </div>
             <div class="plugin-header__content">
               <div class="plugin-header__title-row">
-                <p class="plugin-label">{{ $page.plugins.label }}</p>
+                <h1 class="plugin-label">{{ $page.plugins.label }}</h1>
                 <span class="community-pill">Meltano Community</span>
               </div>
               <p class="plugin-variant">
@@ -194,7 +196,7 @@
                       pulls data from
                       <a :href="$page.plugins.domain_url">{{ $page.plugins.label }}</a> that can
                       then be sent to a destination using a
-                      <g-link to="/loaders">loader</g-link>.</span
+                      <g-link to="/loaders/">loader</g-link>.</span
                     >
                     <span v-if="$page.plugins.hidden === true">
                       <p class="pt-8 pb-4 text-3xl font-bold" id="hidden-warning">
@@ -251,7 +253,7 @@
                       sends data into
                       <a :href="$page.plugins.domain_url">{{ $page.plugins.label }}</a>
                       after it was pulled from a source using an
-                      <g-link to="/extractors">extractor</g-link></span
+                      <g-link to="/extractors/">extractor</g-link></span
                     >
                     <span v-if="$page.plugins.pluginType === 'transformer'">
                       is a plugin for running SQL-based transformations on data stored in your
@@ -502,13 +504,13 @@
                     <div v-else-if="$page.plugins.pluginType == 'mapper'">
                       <p>
                         Follow the remaining steps of the
-                        <a href="https://docs.meltano.com/getting-started/part4"
-                          >Getting Started guide</a
+                        <a href="https://docs.meltano.com/guide/mappers"
+                          >Mappers guide</a
                         >:
                       </p>
                       <ol class="pl-4 list-decimal list-inside">
                         <li>
-                          <a href="https://docs.meltano.com/getting-started/part4">
+                          <a href="https://docs.meltano.com/guide/mappers">
                             Inline Data Mapping
                           </a>
                         </li>
@@ -587,6 +589,7 @@
 </template>
 
 <script>
+import { seoMeta } from "../seo";
 import PluginSidebar from "../components/PluginSidebar.vue";
 import PluginSettingsSection from "../components/PluginSettingsSection.vue";
 import PluginCommandsSection from "../components/PluginCommandsSection.vue";
@@ -596,15 +599,25 @@ import PluginPrereqSection from "../components/PluginPrereqSection.vue";
 
 export default {
   metaInfo() {
-    return {
-      title: this.$page.plugins.name,
-      meta: [
+    const plugin = this.$page.plugins;
+    // The default variant is also served at /<type>/<name>/ (see gridsome.server.js),
+    // so point both copies at that short URL; other variants are canonical to themselves.
+    // plugin.path is the slugified variant path, e.g. /extractors/tap-github--meltanolabs/
+    const canonicalPath = plugin.isDefault ? plugin.path.split("--")[0] : plugin.path;
+    return seoMeta({
+      title: plugin.name,
+      description:
+        plugin.description &&
+        `${plugin.description.replace(/[.\s]+$/, "")}. ${plugin.label} ${plugin.pluginType} for Meltano (${plugin.name}, ${plugin.variant} variant).`,
+      path: canonicalPath,
+      extraMeta: [
         {
+          key: "robots",
           name: "robots",
-          content: this.$page.plugins.hidden ? "noindex" : "all",
+          content: plugin.hidden ? "noindex" : "all",
         },
       ],
-    };
+    });
   },
   name: "PluginsTemplate",
   components: {

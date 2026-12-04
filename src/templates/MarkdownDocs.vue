@@ -26,3 +26,18 @@ query MarkdownDocs($id: ID!) {
   }
 }
 </page-query>
+
+<script>
+import { seoMeta } from "../seo";
+
+export default {
+  metaInfo() {
+    return seoMeta({
+      title: this.$page.markdown.title,
+      description: this.$page.markdown.description,
+      path: this.$page.markdown.path,
+    });
+  },
+  name: "MarkdownDocsTemplate",
+};
+</script>

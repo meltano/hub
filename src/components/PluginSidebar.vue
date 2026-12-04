@@ -210,14 +210,17 @@
                 v-if="repo.type === 'github'"
                 class="w-8 h-4 inline gap-x-11"
                 src="../assets/images/github-brands.svg"
+                alt="GitHub"
               /><img
                 v-else-if="repo.type === 'gitlab'"
                 class="w-8 h-4 inline gap-x-11"
                 src="../assets/images/gitlab-brands.svg"
+                alt="GitLab"
               /><img
                 v-else-if="repo.type === 'bitbucket'"
                 class="w-8 h-4 inline gap-x-11"
                 src="../assets/images/bitbucket-brands.svg"
+                alt="Bitbucket"
               /><img
                 v-else
                 class="w-8 h-4 inline gap-x-11"
@@ -315,10 +318,12 @@
                 v-if="repo.type === 'github'"
                 class="w-8 h-4 inline gap-x-11"
                 src="../assets/images/github-brands.svg"
+                alt="GitHub"
               /><img
                 v-else-if="repo.type === 'gitlab'"
                 class="w-8 h-4 inline gap-x-11"
                 src="../assets/images/gitlab-brands.svg"
+                alt="GitLab"
               /><img
                 v-else
                 class="w-8 h-4 inline gap-x-11"

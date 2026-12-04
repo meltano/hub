@@ -1,7 +1,7 @@
 <template>
   <Layout>
     <div class="plugins-overview w-full max-w-7xl mx-auto">
-      <p class="text-3xl md:text-5xl pb-4 pt-8 font-bold font-pjs text-purple">Orchestrators</p>
+      <h1 class="text-3xl md:text-5xl pb-4 pt-8 font-bold font-pjs text-purple">Orchestrators</h1>
       <div class="max-w-3xl mx-auto">
         <p>
           Meltano orchestrator plugins provide advanced scheduling and workflow execution
@@ -19,11 +19,12 @@
         >
           <g-link
             class="grid grid-rows-6 align-self-center place-items-center h-40 w-full"
-            :to="edge.node.path.split('--')[0]"
+            :to="edge.node.path.split('--')[0].replace(/\/?$/, '/')"
           >
             <div class="grid place-self-center row-span-4 h-24 w-full bg-white">
               <g-image
                 v-if="edge.node.logo_url"
+                :alt="`${edge.node.label} logo`"
                 :src="
                   require(`!!assets-loader?width=175&height=80&fit=inside!@logos/${edge.node.logo_url.replace(
                     '/assets/logos/',
@@ -53,8 +54,16 @@
 
 <script>
 import { Pager } from "gridsome";
+import { seoMeta } from "../seo";
 
 export default {
+  metaInfo() {
+    return seoMeta({
+      title: "Orchestrators",
+      description: "Browse Meltano orchestrator plugins that provide advanced scheduling and workflow execution for your data pipelines.",
+      path: this.$route.path,
+    });
+  },
   name: "OrchestratorsPage",
   components: {
     Pager,

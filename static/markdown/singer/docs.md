@@ -2,8 +2,10 @@
 title: "Singer and Meltano"
 layout: page
 header: singer
-description: The Leading Destination for the Singer Community
+description: "MeltanoHub for Singer is the leading destination for the Singer community, with standardized connectors, quality metrics and resources for taps and targets."
 ---
+
+# Singer and Meltano
 
 ## Commitment to the Singer Community
 
@@ -50,7 +52,7 @@ Read more about the [launch of the SDK on the Meltano blog](https://meltano.com/
 
 ## Singer Spec
 
-We've created a simplified version of the [Singer Specification](/singer/spec) with the goal of making it easier for people new to the Singer ecosystem to understand the spec.
+We've created a simplified version of the [Singer Specification](/singer/spec/) with the goal of making it easier for people new to the Singer ecosystem to understand the spec.
 
 
 ## Singer Connector Capabilities
@@ -229,7 +231,7 @@ We use this data to learn about the size of our user base and overall feature us
 This helps us determine the highest impact improvements we can make to Meltano and the Singer ecosystem.
 
 To better support the Meltano and Singer communities, we have started aggregating metrics about the usage of taps and targets within Meltano. 
-In line with our value of [together we thrive](https://handbook.meltano.com/company/values#together-we-thrive), we are sharing this data with the community to help everyone better understand the overall quality of Singer connectors.
+In the spirit of open source, we are sharing this data with the community to help everyone better understand the overall quality of Singer connectors.
 
 <u>Current Metrics:</u>
 

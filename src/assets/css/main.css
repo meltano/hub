@@ -125,10 +125,6 @@ footer {
   align-items: center;
 }
 
-.single-plugin-overview h1 {
-  font-size: 2.5em;
-}
-
 .single-plugin-overview a {
   color: #3438bf; 
   text-decoration: none;
@@ -212,10 +208,6 @@ footer {
     display: flex;
     flex-direction: column;
     align-items: center;
-  }
-
-  .plugins-overview h1 {
-    font-size: 2.5em;
   }
 
   .plugins-overview h1,

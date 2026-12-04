@@ -1,7 +1,7 @@
 <template>
   <Layout>
     <div class="plugins-overview w-full max-w-7xl mx-auto">
-      <p class="text-3xl md:text-5xl pb-4 pt-8 font-bold font-pjs text-purple">Mappers</p>
+      <h1 class="text-3xl md:text-5xl pb-4 pt-8 font-bold font-pjs text-purple">Mappers</h1>
       <div class="max-w-3xl mx-auto">
         <p>Meltano mapper plugins allow you to transform data between extractors and loaders.</p>
       </div>
@@ -16,11 +16,12 @@
         >
           <g-link
             class="grid grid-rows-6 align-self-center place-items-center h-40 w-full"
-            :to="edge.node.path.split('--')[0]"
+            :to="edge.node.path.split('--')[0].replace(/\/?$/, '/')"
           >
             <div class="grid place-self-center row-span-4 h-24 w-full bg-white">
               <g-image
                 v-if="edge.node.logo_url"
+                :alt="`${edge.node.label} logo`"
                 :src="
                   require(`!!assets-loader?width=175&height=80&fit=inside!@logos/${edge.node.logo_url.replace(
                     '/assets/logos/',
@@ -50,8 +51,16 @@
 
 <script>
 import { Pager } from "gridsome";
+import { seoMeta } from "../seo";
 
 export default {
+  metaInfo() {
+    return seoMeta({
+      title: "Mappers",
+      description: "Browse Meltano mapper plugins that transform data in-flight between extractors and loaders.",
+      path: this.$route.path,
+    });
+  },
   name: "MappersPage",
   components: {
     Pager,

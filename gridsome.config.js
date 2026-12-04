@@ -6,6 +6,7 @@
 
 module.exports = {
   siteName: "Meltano Hub",
+  siteUrl: "https://hub.meltano.com",
   icon: "./src/assets/images/favicon.png",
   plugins: [
     {

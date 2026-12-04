@@ -34,8 +34,8 @@ This API will serve the front end client for the MeltanoHub 2.0 site and Meltano
 
 The API has the following endpoints:
 
-- A top level index with references to the plugins details endpoints under each category: http://hub.meltano.com/meltano/api/v1/plugins/index
+- A top level index with references to the plugins details endpoints under each category: https://hub.meltano.com/meltano/api/v1/plugins/index
 
-- A plugin category (extractors, loaders, utilities, transformers, etc.) level index: http://hub.meltano.com/meltano/api/v1/plugins/extractors/index
+- A plugin category (extractors, loaders, utilities, transformers, etc.) level index: https://hub.meltano.com/meltano/api/v1/plugins/extractors/index
 
 - The indexes contain plugins by name with `ref` references to their individual plugin definitions endpoints. For these, the plugin name plus the plugin variant is included in the path i.e. `../v1/extractors/{plugin_name}--{variant}`: https://hub.meltano.com/meltano/api/v1/plugins/extractors/tap-csv--meltanolabs

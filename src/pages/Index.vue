@@ -58,15 +58,22 @@
 </template>
 
 <script>
+import { seoMeta } from "../seo";
+
 const items = [
-  { name: "Browse Extractors", url: "/extractors", svg: "cyl.svg", icon: "Extractor.svg" },
-  { name: "Browse Loaders", url: "/loaders", svg: "cube.svg", icon: "Loader.svg" },
-  { name: "Browse Tools", url: "/utilities", svg: "cone.svg", icon: "Tool.svg" },
+  { name: "Browse Extractors", url: "/extractors/", svg: "cyl.svg", icon: "Extractor.svg" },
+  { name: "Browse Loaders", url: "/loaders/", svg: "cube.svg", icon: "Loader.svg" },
+  { name: "Browse Tools", url: "/utilities/", svg: "cone.svg", icon: "Tool.svg" },
 ];
 
 export default {
-  metaInfo: {
-    title: "Home",
+  metaInfo() {
+    return seoMeta({
+      title: "Home",
+      description:
+        "Meltano Hub is the central place to discover 600+ Meltano plugins: extractors, loaders, mappers, utilities and other connectors for your data stack.",
+      path: "/",
+    });
   },
   name: "HomePage",
   data() {

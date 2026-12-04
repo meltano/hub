@@ -1,9 +1,9 @@
 <template>
   <Layout>
     <div class="plugins-overview">
-      <p class="text-3xl md:text-5xl pb-4 pt-8 font-bold font-pjs text-purple">
+      <h1 class="text-3xl md:text-5xl pb-4 pt-8 font-bold font-pjs text-purple">
         Plugin Maintainers
-      </p>
+      </h1>
       <ul class="list-disc list-inside plugins-list">
         <li
           v-for="(edge, index) in $page.allMaintainers.edges"
@@ -26,8 +26,16 @@
 
 <script>
 import { Pager } from "gridsome";
+import { seoMeta } from "../seo";
 
 export default {
+  metaInfo() {
+    return seoMeta({
+      title: "Plugin Maintainers",
+      description: "The people and organizations who maintain the Singer taps, targets and other plugins listed on Meltano Hub.",
+      path: this.$route.path,
+    });
+  },
   name: "MaintainersPage",
   components: {
     Pager,

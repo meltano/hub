@@ -113,7 +113,7 @@
                       />
                     </g>
                   </svg>
-                  <a href="https://meltano.com/overview/">
+                  <a href="https://meltano.com/">
                     <p class="footer-list-title">Overview</p>
                     <p class="footer-list-info">The only EL tool built for data engineers</p>
                   </a>
@@ -212,7 +212,7 @@
                       />
                     </g>
                   </svg>
-                  <a href="https://meltano.com/community/">
+                  <a href="https://meltano.com/community">
                     <p class="footer-list-title">Community</p>
                     <p class="footer-list-info">
                       Join 5,000+ data professionals on Slack and GitHub
@@ -274,7 +274,7 @@
                       />
                     </g>
                   </svg>
-                  <a href="https://meltano.com/blog/">
+                  <a href="https://meltano.com/blog">
                     <p class="footer-list-title">Blog</p>
                     <p class="footer-list-info">Stay up to date on Meltano and data engineering</p>
                   </a>
@@ -307,7 +307,7 @@
                       />
                     </g>
                   </svg>
-                  <a href="https://meltano.com/partners/">
+                  <a href="https://meltano.com/partners">
                     <p class="footer-list-title">Partners</p>
                     <p class="footer-list-info">
                       Bring in help to build connectors and take Meltano into production
@@ -352,7 +352,7 @@
                       />
                     </g>
                   </svg>
-                  <a href="https://meltano.com/about/">
+                  <a href="https://meltano.com/about">
                     <p class="footer-list-title">About</p>
                     <p class="footer-list-info">
                       We bring together data, software development workflows, and dragons!
@@ -383,7 +383,7 @@
                       />
                     </g>
                   </svg>
-                  <a href="https://meltano.com/press/">
+                  <a href="https://meltano.com/press">
                     <p class="footer-list-title">Media/Press</p>
                     <p class="footer-list-info">Related news, press releases, and logos</p>
                   </a>
@@ -451,7 +451,7 @@
                       />
                     </g>
                   </svg>
-                  <a href="https://meltano.com/contact/">
+                  <a href="https://meltano.com/contact">
                     <p class="footer-list-title">Contact</p>
                     <p class="footer-list-info">
                       The Meltano team is here to help. Ask us anything, or give us your feedback!
@@ -469,8 +469,8 @@
       <div class="footer-container">
         <div class="footer-bar ml-margins">
           <div class="footer-legal">
-            <a href="https://meltano.com/terms-of-service/">Terms of service</a>
-            <a href="https://meltano.com/privacy-policy/">Privacy Policy</a>
+            <a href="https://meltano.com/terms-of-service">Terms of service</a>
+            <a href="https://meltano.com/privacy-policy">Privacy Policy</a>
             <a href="https://meltano.com/">© Arch Data, Inc 2024</a>
           </div>
           <div class="footer-social">

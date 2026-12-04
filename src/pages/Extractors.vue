@@ -1,7 +1,7 @@
 <template>
   <Layout>
     <div class="w-full mx-auto plugins-overview max-w-7xl">
-      <p class="pt-8 pb-4 text-3xl font-bold md:text-5xl font-pjs text-purple">Extractors</p>
+      <h1 class="pt-8 pb-4 text-3xl font-bold md:text-5xl font-pjs text-purple">Extractors</h1>
       <div class="max-w-3xl mx-auto mb-4">
         <p class="mb-4">
           Meltano lets you easily extract data out of arbitrary sources (databases, SaaS APIs, and
@@ -51,11 +51,12 @@
               >
                 <g-link
                   class="grid w-full grid-rows-2 gap-2 align-self-center place-items-center"
-                  :to="node.path.split('--')[0]"
+                  :to="node.path.split('--')[0].replace(/\/?$/, '/')"
                 >
                   <div class="block w-full row-span-4 text-center bg-white">
                     <g-image
                       v-if="node.logo_url"
+                      :alt="`${node.label} logo`"
                       :src="
                         require(`!!assets-loader?width=175&height=24&fit=inside!@logos/${node.logo_url.replace(
                           '/assets/logos/',
@@ -88,11 +89,12 @@
         >
           <g-link
             class="grid w-full h-40 grid-rows-6 align-self-center place-items-center"
-            :to="edge.node.path.split('--')[0]"
+            :to="edge.node.path.split('--')[0].replace(/\/?$/, '/')"
           >
             <div class="grid w-full h-24 row-span-4 bg-white place-self-center">
               <g-image
                 v-if="edge.node.logo_url"
+                :alt="`${edge.node.label} logo`"
                 :src="
                   require(`!!assets-loader?width=100&height=80&fit=inside!@logos/${edge.node.logo_url.replace(
                     '/assets/logos/',
@@ -122,8 +124,16 @@
 
 <script>
 import { Pager } from "gridsome";
+import { seoMeta } from "../seo";
 
 export default {
+  metaInfo() {
+    return seoMeta({
+      title: "Extractors",
+      description: "Browse Meltano extractors: Singer taps that pull data out of databases, SaaS APIs and file formats into your Meltano project.",
+      path: this.$route.path,
+    });
+  },
   data() {
     return {
       expanded: true,
