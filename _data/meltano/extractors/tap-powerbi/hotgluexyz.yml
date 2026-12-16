@@ -11,13 +11,14 @@ domain_url: https://powerbi.microsoft.com/
 executable: tap-powerbi
 keywords:
 - meltano_sdk
-label: Powerbi
+label: Power BI
 logo_url: /assets/logos/extractors/powerbi.png
 maintenance_status: active
 name: tap-powerbi
 namespace: tap_powerbi
 next_steps: ''
 pip_url: git+https://gitlab.com/hotglue/tap-powerbi.git
+python: python3.10
 quality: gold
 repo: https://gitlab.com/hotglue/tap-powerbi
 settings:
