@@ -6,6 +6,7 @@ export const SITE_NAME = "Meltano Hub";
 export const DEFAULT_DESCRIPTION =
   "Meltano Hub is the central place to discover Meltano plugins: extractors, loaders, " +
   "mappers, utilities and other connectors for your data stack.";
+const MAX_DESCRIPTION_LENGTH = 155;
 export const DEFAULT_IMAGE = `${SITE_URL}/assets/meltano-hub-og.png`;
 
 // Ensure a site path starts and ends with a slash, matching how pages are served.
@@ -17,7 +18,7 @@ export function normalizePath(path = "/") {
 }
 
 // Collapse whitespace/markdown-ish noise and trim to a search-friendly length.
-export function cleanDescription(text, maxLength = 155) {
+export function cleanDescription(text, maxLength = MAX_DESCRIPTION_LENGTH) {
   if (!text) return DEFAULT_DESCRIPTION;
   const plain = String(text)
     .replace(/<[^>]*>/g, "")
@@ -27,6 +28,30 @@ export function cleanDescription(text, maxLength = 155) {
   if (!plain) return DEFAULT_DESCRIPTION;
   if (plain.length <= maxLength) return plain;
   return `${plain.slice(0, maxLength - 1).replace(/\s+\S*$/, "")}…`;
+}
+
+const PLUGIN_TYPE_NAMES = { file: "file bundle" };
+const MAX_PLUGIN_TITLE_LENGTH = 65;
+const PLUGIN_DESCRIPTION_SUFFIX = "See installation steps and settings.";
+
+// Title and description for a plugin variant's page. Both name the variant, so
+// pages for different variants of the same plugin don't share metadata.
+export function pluginSeo({ name, label, variant, pluginType, description }) {
+  const displayName = label || name;
+  const type = PLUGIN_TYPE_NAMES[pluginType] || pluginType;
+  const plugin = `${name} (${variant})`;
+  const typeTitle = type.charAt(0).toUpperCase() + type.slice(1);
+  const longTitle = `${displayName} ${typeTitle}: ${plugin}`;
+  const fits = `${longTitle} - ${SITE_NAME}`.length <= MAX_PLUGIN_TITLE_LENGTH;
+
+  const intro = `Install and configure ${name} (${variant} variant), the ${displayName} ${type} for Meltano.`;
+  const about = (description || "").trim().replace(/[.\s]+$/, "");
+  const base = about ? `${intro} ${about}.` : intro;
+  const full = `${base} ${PLUGIN_DESCRIPTION_SUFFIX}`;
+  return {
+    title: fits ? longTitle : plugin,
+    description: full.length <= MAX_DESCRIPTION_LENGTH ? full : base,
+  };
 }
 
 export function seoMeta({ title, description, path, image, extraMeta = [] }) {

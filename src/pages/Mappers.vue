@@ -56,9 +56,9 @@ import { seoMeta } from "../seo";
 export default {
   metaInfo() {
     return seoMeta({
-      title: "Mappers",
+      title: "Mappers: Transform Data In Flight",
       description:
-        "Browse Meltano mapper plugins that transform data in-flight between extractors and loaders.",
+        "Browse Meltano mapper plugins that rename, filter, hash and transform data in flight between extractors and loaders, before it reaches your warehouse.",
       path: this.$route.path,
     });
   },
