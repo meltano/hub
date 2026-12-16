@@ -1,0 +1,172 @@
+capabilities:
+- about
+- activate-version
+- batch
+- catalog
+- discover
+- schema-flattening
+- state
+- stream-maps
+- structured-logging
+description: Business analytics service by Microsoft
+domain_url: https://learn.microsoft.com/en-us/rest/api/power-bi/
+executable: tap-powerbi
+keywords:
+- meltano_sdk
+label: Power BI
+log_parser: singer-sdk
+logo_url: /assets/logos/extractors/powerbi.png
+maintenance_status: active
+name: tap-powerbi
+namespace: tap_powerbi
+next_steps: ''
+pip_url: git+https://github.com/MeltanoLabs/tap-powerbi.git
+quality: unknown
+repo: https://github.com/MeltanoLabs/tap-powerbi
+settings:
+- description: Use /admin/* routes for tenant-wide visibility. Requires 
+    `Tenant.Read.All` permission on the service principal. Enables admin-only 
+    fields (createdDateTime, modifiedBy, users, etc.) on 
+    groups/datasets/reports/dashboards/dataflows.
+  kind: boolean
+  label: Admin Mode
+  name: admin_mode
+  value: false
+- description: Power BI REST API base URL. Override for sovereign clouds (e.g. 
+    https://api.powerbigov.us/v1.0/myorg).
+  kind: string
+  label: API URL
+  name: api_url
+  value: https://api.powerbi.com/v1.0/myorg
+- description: Compression format to use for batch files.
+  kind: options
+  label: Batch Compression Format
+  name: batch_config.encoding.compression
+  options:
+  - label: GZIP
+    value: gzip
+  - label: None
+    value: none
+- description: Format to use for batch files.
+  kind: options
+  label: Batch Encoding Format
+  name: batch_config.encoding.format
+  options:
+  - label: JSONL
+    value: jsonl
+  - label: Parquet
+    value: parquet
+- description: Prefix to use when writing batch files.
+  kind: string
+  label: Batch Storage Prefix
+  name: batch_config.storage.prefix
+- description: Root path to use when writing batch files.
+  kind: string
+  label: Batch Storage Root
+  name: batch_config.storage.root
+- description: Azure AD application (client) ID.
+  kind: password
+  label: Client ID
+  name: client_id
+  sensitive: true
+- description: Azure AD application client secret. Required for 
+    service-principal and direct delegated-user auth; omit when using the 
+    Matatika OAuth proxy (the proxy holds the secret).
+  kind: password
+  label: Client Secret
+  name: client_secret
+  sensitive: true
+- description: 'One or more LCID locale strings to produce localized output for: https://faker.readthedocs.io/en/master/#localization'
+  kind: array
+  label: Faker Locale
+  name: faker_config.locale
+- description: 'Value to seed the Faker generator for deterministic output: https://faker.readthedocs.io/en/master/#seeding-the-generator'
+  kind: string
+  label: Faker Seed
+  name: faker_config.seed
+- description: "'True' to enable schema flattening and automatically expand nested
+    properties."
+  kind: boolean
+  label: Enable Schema Flattening
+  name: flattening_enabled
+- description: The max depth to flatten schemas.
+  kind: integer
+  label: Max Flattening Depth
+  name: flattening_max_depth
+- description: The maximum length of a flattened key.
+  kind: integer
+  label: Max Key Length
+  name: flattening_max_key_length
+- description: The separator to use when flattening keys.
+  kind: string
+  label: Flattening Separator
+  name: flattening_separator
+- description: Matatika OAuth proxy URL used to refresh access tokens. When set,
+    the tap POSTs the refresh token to this URL and the proxy returns a fresh 
+    access token. Used by the catalog "Connect with Microsoft" button.
+  kind: string
+  label: OAuth Refresh Proxy URL
+  name: oauth_credentials.refresh_proxy_url
+- description: Authorization header value sent on the proxy refresh request 
+    (e.g. `Bearer <token>`). Optional.
+  kind: password
+  label: OAuth Refresh Proxy Authorization
+  name: oauth_credentials.refresh_proxy_url_auth
+  sensitive: true
+- description: OAuth refresh token. Provide instead of tenant_id to use the 
+    delegated-user auth flow.
+  kind: password
+  label: Refresh Token
+  name: refresh_token
+  sensitive: true
+- description: Earliest timestamp for incremental streams (e.g. 
+    dataset_refreshes).
+  kind: date_iso8601
+  label: Start Date
+  name: start_date
+- description: User-defined config values to be used within map expressions.
+  kind: object
+  label: User Stream Map Configuration
+  name: stream_map_config
+- description: Config object for stream maps capability. For more information 
+    check out [Stream Maps](https://sdk.meltano.com/en/latest/stream_maps.html).
+  kind: object
+  label: Stream Maps
+  name: stream_maps
+- description: Azure AD tenant ID. Required for the service-principal 
+    (client_credentials) auth flow.
+  kind: password
+  label: Tenant ID
+  name: tenant_id
+  sensitive: true
+- description: Optional list of Power BI workspace (group) IDs to restrict 
+    discovery to. Empty = all workspaces visible to the principal.
+  kind: array
+  label: Workspace IDs
+  name: workspace_ids
+settings_group_validation:
+- - tenant_id
+  - client_id
+  - client_secret
+- - client_id
+  - client_secret
+  - refresh_token
+- - client_id
+  - oauth_credentials.refresh_proxy_url
+  - refresh_token
+settings_preamble: |
+  This extractor syncs Power BI metadata: workspaces, datasets, reports, dashboards, dataflows,
+  refresh history, apps, deployment pipelines, gateways and capacities. It doesn't extract rows
+  from dataset tables; the `hotgluexyz` variant has streams for that.
+
+  Authenticate with either a service principal (`tenant_id`, `client_id` and `client_secret`) or a
+  delegated user (`client_id`, `client_secret` and `refresh_token`). The apps streams need a
+  delegated user.
+supported_python_versions:
+- '3.10'
+- '3.11'
+- '3.12'
+- '3.13'
+- '3.14'
+usage: ''
+variant: meltanolabs
