@@ -585,7 +585,7 @@
 </template>
 
 <script>
-import { seoMeta } from "../seo";
+import { pluginSeo, seoMeta } from "../seo";
 import PluginSidebar from "../components/PluginSidebar.vue";
 import PluginSettingsSection from "../components/PluginSettingsSection.vue";
 import PluginCommandsSection from "../components/PluginCommandsSection.vue";
@@ -601,12 +601,7 @@ export default {
     // plugin.path is the slugified variant path, e.g. /extractors/tap-github--meltanolabs/
     const canonicalPath = plugin.isDefault ? plugin.path.split("--")[0] : plugin.path;
     return seoMeta({
-      title: plugin.name,
-      description:
-        plugin.description &&
-        `${plugin.description.replace(/[.\s]+$/, "")}. ${plugin.label} ${
-          plugin.pluginType
-        } for Meltano (${plugin.name}, ${plugin.variant} variant).`,
+      ...pluginSeo(plugin),
       path: canonicalPath,
       extraMeta: [
         {
