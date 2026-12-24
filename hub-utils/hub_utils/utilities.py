@@ -80,6 +80,7 @@ ALLOWED_CAPABILITIES_TARGET = {
     "soft-delete",
     "hard-delete",
     "datatype-failsafe",
+    "state",
     "structured-logging",
     "target-schema",
     "validate-records",
