@@ -4,6 +4,7 @@ capabilities:
 - batch
 - hard-delete
 - schema-flattening
+- state
 - stream-maps
 - structured-logging
 - validate-records
