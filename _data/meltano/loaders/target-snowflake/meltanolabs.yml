@@ -4,9 +4,9 @@ capabilities:
 - batch
 - hard-delete
 - schema-flattening
-- state
 - stream-maps
 - structured-logging
+- target-schema
 - validate-records
 description: Snowflake database loader
 domain_url: https://www.snowflake.com/
