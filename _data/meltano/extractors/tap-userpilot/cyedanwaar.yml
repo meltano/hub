@@ -1,0 +1,159 @@
+capabilities:
+- about
+- activate-version
+- batch
+- catalog
+- discover
+- schema-flattening
+- start-date
+- state
+- stream-maps
+- structured-logging
+description: Product analytics and user onboarding platform
+domain_url: https://docs.userpilot.com/
+executable: tap-userpilot
+keywords:
+- meltano_sdk
+label: Userpilot
+log_parser: singer-sdk
+logo_url: /assets/logos/extractors/userpilot.png
+maintenance_status: active
+name: tap-userpilot
+namespace: tap_userpilot
+next_steps: ''
+pip_url: tap-userpilot
+quality: unknown
+repo: https://github.com/cyedanwaar/tap-userpilot
+settings:
+- description: Userpilot API key. Used when an environment-specific key is not 
+    set.
+  kind: password
+  label: API Key
+  name: api_key
+  sensitive: true
+- description: Userpilot API key for the production environment.
+  kind: password
+  label: Production API Key
+  name: api_key_production
+  sensitive: true
+- description: Userpilot API key for the staging environment.
+  kind: password
+  label: Staging API Key
+  name: api_key_staging
+  sensitive: true
+- description: Optional production app token used to confirm the API key 
+    environment.
+  kind: password
+  label: Production App Token
+  name: app_token_production
+  sensitive: true
+- description: Optional staging app token used to confirm the API key 
+    environment.
+  kind: password
+  label: Staging App Token
+  name: app_token_staging
+  sensitive: true
+- description: Compression format to use for batch files.
+  kind: options
+  label: Batch Compression Format
+  name: batch_config.encoding.compression
+  options:
+  - label: GZIP
+    value: gzip
+  - label: None
+    value: none
+- description: Format to use for batch files.
+  kind: string
+  label: Batch Encoding Format
+  name: batch_config.encoding.format
+- description: Prefix to use when writing batch files.
+  kind: string
+  label: Batch Storage Prefix
+  name: batch_config.storage.prefix
+- description: Root path to use when writing batch files.
+  kind: string
+  label: Batch Storage Root
+  name: batch_config.storage.root
+- description: Whether to emit `ACTIVATE_VERSION` messages. If set to `True`, 
+    the tap will emit `ACTIVATE_VERSION` messages for each stream.
+  kind: boolean
+  label: Emit `ACTIVATE_VERSION` messages
+  name: emit_activate_version_messages
+  value: false
+- description: 'Userpilot environment to sync: production or staging.'
+  kind: string
+  label: Environment
+  name: environment
+  value: production
+- description: HTTPS Userpilot export host. Defaults to 
+    https://appex.userpilot.io.
+  kind: string
+  label: Export Base URL
+  name: export_base
+  value: https://appex.userpilot.io
+- description: 'One or more LCID locale strings to produce localized output for: https://faker.readthedocs.io/en/master/#localization'
+  kind: array
+  label: Faker Locale
+  name: faker_config.locale
+- description: 'Value to seed the Faker generator for deterministic output: https://faker.readthedocs.io/en/master/#seeding-the-generator'
+  kind: string
+  label: Faker Seed
+  name: faker_config.seed
+- description: "'True' to enable schema flattening and automatically expand nested
+    properties."
+  kind: boolean
+  label: Enable Schema Flattening
+  name: flattening_enabled
+- description: The max depth to flatten schemas.
+  kind: integer
+  label: Max Flattening Depth
+  name: flattening_max_depth
+- description: The maximum length of a flattened key.
+  kind: integer
+  label: Max Key Length
+  name: flattening_max_key_length
+- description: The separator to use when flattening keys.
+  kind: string
+  label: Flattening Separator
+  name: flattening_separator
+- description: Days to re-read before the events bookmark for late Userpilot 
+    events.
+  kind: integer
+  label: Lookback Days
+  name: lookback_days
+  value: 1
+- description: Seconds to wait for a Userpilot API response.
+  kind: integer
+  label: Request Timeout
+  name: request_timeout
+  value: 60
+- description: Fail the sync when bulk export is not on the Userpilot plan.
+  kind: boolean
+  label: Require Export
+  name: require_export
+  value: false
+- description: Earliest export date to request from Userpilot.
+  kind: date_iso8601
+  label: Start Date
+  name: start_date
+- description: User-defined config values to be used within map expressions.
+  kind: object
+  label: User Stream Map Configuration
+  name: stream_map_config
+- description: Config object for stream maps capability. For more information 
+    check out [Stream Maps](https://sdk.meltano.com/en/latest/stream_maps.html).
+  kind: object
+  label: Stream Maps
+  name: stream_maps
+settings_group_validation:
+- - start_date
+settings_preamble: ''
+supported_python_versions:
+- '3.10'
+- '3.11'
+- '3.12'
+- '3.13'
+- '3.14'
+- '3.15'
+usage: ''
+variant: cyedanwaar
