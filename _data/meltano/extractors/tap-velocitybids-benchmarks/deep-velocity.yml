@@ -1,0 +1,25 @@
+capabilities:
+- catalog
+- discover
+description: State DOT pay item prices, annual price changes and public bid gaps
+docs: https://github.com/deep-velocity/tap-velocitybids-benchmarks#readme
+domain_url: https://www.velocitybids.ai/unit-prices
+executable: tap-velocitybids-benchmarks
+keywords:
+- construction
+- procurement
+- public data
+label: VelocityBids Public Bid Benchmarks
+maintenance_status: active
+name: tap-velocitybids-benchmarks
+namespace: tap_velocitybids_benchmarks
+pip_url: git+https://github.com/deep-velocity/tap-velocitybids-benchmarks.git@v0.1.0
+quality: unknown
+repo: https://github.com/deep-velocity/tap-velocitybids-benchmarks
+settings: []
+usage: |-
+  Each full refresh reads three CSV files bundled with the installed version.
+  No credentials are required. Compare prices for the same pay item and unit.
+  The [2027 index](https://www.velocitybids.ai/bid-tabs/2027-index) explains the
+  reporting periods. Unpublished single-bid shares remain null.
+variant: deep-velocity
