@@ -1,0 +1,59 @@
+capabilities:
+- about
+- activate-version
+- batch
+- catalog
+- discover
+- schema-flattening
+- state
+- stream-maps
+- structured-logging
+description: Employer job posting snapshots by country and search query
+domain_url: https://thejobsapi.com/
+keywords:
+- api
+- meltano_sdk
+label: The Jobs API
+maintenance_status: beta
+name: tap-thejobsapi
+namespace: tap_thejobsapi
+pip_url: git+https://github.com/thejobsapi/tap-thejobsapi.git
+prereq: |
+  Run with the defaults to read 100 postings from the rotating US sample without a key.
+  Set `live` to true and supply your own API key on your server to search one country.
+  Live requests count toward your plan limits. See the [job search documentation](https://thejobsapi.com/docs/jobs).
+  A job missing from a snapshot may still be open.
+quality: bronze
+repo: https://github.com/thejobsapi/tap-thejobsapi
+settings:
+- description: Server-side API key used only for live searches.
+  kind: password
+  label: API Key
+  name: api_key
+  sensitive: true
+- description: Two-letter country code. The sample is US only.
+  label: Country
+  name: country
+  value: US
+- description: Switch from the public sample to authenticated job search.
+  kind: boolean
+  label: Live Search
+  name: live
+  value: false
+- description: Maximum number of postings to return per run.
+  kind: integer
+  label: Maximum Records
+  name: max_records
+  value: 100
+- description: Match title, employer or description in live mode.
+  label: Search Query
+  name: query
+settings_group_validation:
+- []
+supported_python_versions:
+- '3.11'
+- '3.12'
+- '3.13'
+- '3.14'
+- '3.15'
+variant: thejobsapi
