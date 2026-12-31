@@ -17,6 +17,8 @@ namespace: tap_mysql
 pip_url: git+https://github.com/transferwise/pipelinewise.git#subdirectory=singer-connectors/tap-mysql
 prereq: |
   ### Usage Notes
+  See the [MySQL connector license](https://github.com/transferwise/pipelinewise/blob/master/singer-connectors/tap-mysql/LICENSE).
+
   This tap is configured to use `FULL_TABLE` replication by default.
   See the [setting metadata documentation](https://docs.meltano.com/guide/integration#setting-metadata) for more details and instructions on using `INCREMENTAL` replication.
 quality: silver

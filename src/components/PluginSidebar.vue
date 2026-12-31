@@ -278,7 +278,8 @@
                   :src="`https://img.shields.io/${repo.type}/contributors/${repo.user}/${repo.name}?label=Contributors`"
                 />
               </li>
-              <li>
+              <!-- The repository license may not cover a separately licensed plugin. -->
+              <li v-if="!/[#&]subdirectory=[^&]+/.test(pip_url)">
                 <img
                   alt="License"
                   :src="`https://img.shields.io/${repo.type}/license/${repo.user}/${repo.name}?color=c0c0c4&label=License`"
