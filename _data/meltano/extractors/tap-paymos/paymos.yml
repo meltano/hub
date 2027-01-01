@@ -1,0 +1,88 @@
+capabilities:
+- about
+- batch
+- catalog
+- discover
+- schema-flattening
+- start-date
+- state
+- stream-maps
+- structured-logging
+description: Custodial stablecoin (USDT, USDC, USD1, DAI) and gold-backed (XAUT) payment gateway across 13 networks.
+domain_url: https://paymos.io
+executable: tap-paymos
+keywords:
+- meltano_sdk
+- payments
+- crypto
+- stablecoins
+label: Paymos
+logo_url: /assets/logos/extractors/paymos.png
+maintenance_status: active
+name: tap-paymos
+namespace: tap_paymos
+next_steps: ''
+pip_url: git+https://github.com/Paymos-labs/tap-paymos.git@v1.0.0
+quality: unknown
+repo: https://github.com/Paymos-labs/tap-paymos
+settings:
+- description: Allow plain http:// api_url strictly for loopback hosts (localhost, 127.0.0.1, ::1) during local mock testing only. Never enable in production.
+  kind: boolean
+  label: Allow Insecure HTTP
+  name: allow_insecure_http
+  value: false
+- description: Base URL for the Paymos Merchant API (default https://api.paymos.io). The same host serves both Sandbox (pk_test_/rk_test_) and Production (pk_live_/rk_live_) keys.
+  documentation: https://paymos.io/docs/overview
+  kind: string
+  label: API URL
+  name: api_url
+  value: https://api.paymos.io
+- description: Overlap window in seconds (0 to 2592000, default 86400 / 24h) subtracted from saved created_at bookmarks on invoices, refunds, and withdrawals so post-creation status updates are captured and upserted on primary keys.
+  kind: integer
+  label: Lookback Window (Seconds)
+  name: lookback_window_seconds
+  value: 86400
+- description: Number of records requested per page for paginated endpoints (1 to 100).
+  kind: integer
+  label: Page Size
+  name: page_size
+  value: 50
+- description: Paymos Payment API key (pk_test_... or pk_live_...) authorizing invoices, refunds, payment_channels, and payment_channel_deposits.
+  documentation: https://paymos.io/docs/authentication
+  kind: string
+  label: Payment API Key
+  name: payment_api_key
+- description: Paymos Payment API HMAC-SHA256 signing secret paired with payment_api_key.
+  documentation: https://paymos.io/docs/authentication
+  kind: password
+  label: Payment API Secret
+  name: payment_api_secret
+  sensitive: true
+- description: Paymos Payout API key (rk_test_... or rk_live_...) authorizing withdrawals and balances.
+  documentation: https://paymos.io/docs/authentication
+  kind: string
+  label: Payout API Key
+  name: payout_api_key
+- description: Paymos Payout API HMAC-SHA256 signing secret paired with payout_api_key.
+  documentation: https://paymos.io/docs/authentication
+  kind: password
+  label: Payout API Secret
+  name: payout_api_secret
+  sensitive: true
+- description: Optional ISO 8601 / RFC 3339 UTC timestamp bounding initial incremental syncs (e.g. 2026-01-01T00:00:00Z).
+  kind: date_iso8601
+  label: Start Date
+  name: start_date
+settings_group_validation:
+- - payment_api_key
+  - payment_api_secret
+- - payout_api_key
+  - payout_api_secret
+settings_preamble: Authenticate with a Paymos Payment API key pair (`pk_test_*` or `pk_live_*`) for invoices, refunds, payment channels, and deposits, a Payout API key pair (`rk_test_*` or `rk_live_*`) for withdrawals and balances, or both. See the [Paymos Merchant API documentation](https://paymos.io/docs/overview) and [HMAC authentication guide](https://paymos.io/docs/authentication).
+supported_python_versions:
+- '3.10'
+- '3.11'
+- '3.12'
+- '3.13'
+usage: ''
+variant: paymos
